@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics &amp; Budget Insights — PocketPets</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="62b2e0fd687858af===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FFFDF7',
+        'piggy-pink': '#FFB5C2',
+        'piggy-pink-soft': '#FFECEE',
+        'monkey-yellow': '#FFD166',
+        'monkey-yellow-soft': '#FFEFD3',
+        'mint-sage': '#A4D5AC',
+        'mint-sage-soft': '#CBFDD2',
+        'ink-outline': '#3A2D2F',
+        'primary': '#874D59',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFB5C2',
+        'on-primary-container': '#51212C',
+        'secondary': '#785A00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFD166',
+        'on-secondary-container': '#3F2E00',
+        'tertiary': '#3B6846',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#A4D5AC',
+        'on-tertiary-container': '#09381C',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'background': '#FFFDF7',
+        'on-background': '#1B1C19',
+        'surface': '#FFFDF7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FBF7EE',
+        'surface-container': '#F5EFE2',
+        'surface-container-high': '#EFE7D6',
+        'on-surface': '#1B1C19',
+        'surface-variant': '#F3DDE0',
+        'on-surface-variant': '#514345',
+        'outline': '#847375',
+        'outline-variant': '#D6C2C4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Cabin"', 'sans-serif'],
+        'label': ['"Cabin"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.9, 0.3, 1.1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Cabin:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface flex flex-col relative pb-24">
+
+    <!-- Top Bar (Matches Pet Room Home Shell) -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../transaction-history/TransactionHistory.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border-2 border-ink-outline border-b-4 font-headline text-label-lg text-on-surface">
+        <span data-design-text-token="label-lg">Dec 2026</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+      </a>
+
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container border-2 border-ink-outline font-headline text-label-lg tabular-nums">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">account_balance_wallet</span>
+        <span data-design-text-token="label-lg">+$1,840.50</span>
+      </div>
+
+      <div class="inline-flex items-center p-gutter-xs rounded-full bg-surface-container border-2 border-ink-outline" role="tablist" aria-label="Home View Mode">
+        <a href="../pet-room-home/PetRoomHome.html" aria-label="Pet Room View" class="w-8 h-8 rounded-full text-on-surface-variant inline-flex items-center justify-center transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]">pets</span>
+        </a>
+        <span aria-label="Analytics View" class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container border-2 border-ink-outline inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">bar_chart</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-md px-page-margin">
+      <!-- Pig vs Monkey Tug-of-War Balance Card -->
+      <section class="rounded-xl bg-surface-container-lowest border-2 border-ink-outline border-b-4 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Pet Balance</h1>
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container border border-ink-outline font-headline text-label-sm tabular-nums">43% Saved</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2l_mc69JnnkMHLAss-rRhgs1tozYhEEvGJupzwx9n87eIzlsXf0o748RcdsOi17NsqRJrJ6KctuC7jpmku1-2BQFWmZmJRz-3Y48X-Vzw2Uj_j_4eXnzTANmDJxXyLLpSZBiU8H8J_BlQP4pc4Pg0UqPNeGzcOoma3FwA4aUtT-YpLB38het5-LSSPBXjH6gKnrwHaMa3CdQx-F4cfe3soKpmwIMnVUCViXlZxdkBqbKhFIXaSciTubQ0mg" alt="Income Pig" class="w-12 h-12 rounded-DEFAULT object-cover border-2 border-ink-outline" data-stitch-original-src="01cc742d524bc6a9===../../images/pig_office_worker.jpg">
+            <div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Income Pig</p>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">+$4,250.00</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm text-right">
+            <div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Monkey</p>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-secondary tabular-nums">-$2,409.50</p>
+            </div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkRcT7R5X3YDv08X9mvIJ-tYX7euhNxwH-K9cAP-m4wZOVuw54uCX5zTOvHsXeAnfENRsO0z1Wk9dMUTeaMUOCc4xJp0D4o4bUw3EJdHWsToxDGsSwAUE_BcW3tZVrtSZl3S2xWJb_oJXWHXJs7CrPbvIdccST4FLNZL0ldZQ6NW96VMHh-PdLkEMgnopg_3iz7U4PGahfVZosWBVlP5ltOIzxFKn28j3up6JispRI6slZIi3_" alt="Expense Monkey" class="w-12 h-12 rounded-DEFAULT object-cover border-2 border-ink-outline" data-stitch-original-src="3f955420c6b3be53===../../images/monkey_cyber.jpg">
+          </div>
+        </div>
+
+        <!-- Combined Ratio Bar -->
+        <div class="w-full h-5 rounded-full bg-monkey-yellow-soft border-2 border-ink-outline overflow-hidden flex">
+          <div class="h-full w-3/5 bg-primary-container border-r-2 border-ink-outline"></div>
+          <div class="h-full w-2/5 bg-secondary-container"></div>
+        </div>
+      </section>
+
+      <!-- Top Income Sources (Feeding the Pig) -->
+      <section class="rounded-xl bg-surface-container-lowest border-2 border-ink-outline border-b-4 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Top Income Sources</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Pig Boosts</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Salary (Office Pig)</span>
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-primary tabular-nums">$3,200.00</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-4/5 bg-primary-container"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Side Hustle (Artist Pig)</span>
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-primary tabular-nums">$600.00</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-1/4 bg-primary-container"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Stocks &amp; Interest</span>
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-primary tabular-nums">$450.00</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-1/6 bg-primary-container"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Top Spending Categories (Spoiling the Monkey) -->
+      <section class="rounded-xl bg-surface-container-lowest border-2 border-ink-outline border-b-4 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Top Monkey Treats</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Spending</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">3C &amp; Tech (Cyber Geek)</span>
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-secondary tabular-nums">$1,120.00</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-3/5 bg-secondary-container"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Food &amp; Boba (Foodie)</span>
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-secondary tabular-nums">$689.50</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-2/5 bg-secondary-container"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Shopping &amp; Travel</span>
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-secondary tabular-nums">$600.00</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-1/3 bg-secondary-container"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Prominent Central "+" Floating Action Button -->
+    <div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-20">
+      <a href="../quick-add-transaction/QuickAddTransaction.html" aria-label="Log a transaction" class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container border-2 border-ink-outline border-b-4 inline-flex items-center justify-center transition-transform duration-state-change hover:-translate-y-0.5 active:translate-y-0.5 active:border-b-2">
+        <span class="material-symbols-outlined text-[32px]">add</span>
+      </a>
+    </div>
+
+  </div>
+
+
+</body></html>

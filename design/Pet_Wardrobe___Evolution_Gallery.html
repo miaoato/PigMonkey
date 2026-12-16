@@ -1,0 +1,494 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Wardrobe &amp; Evolution Gallery — PocketPets</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="62b2e0fd687858af===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FFFDF7',
+        'piggy-pink': '#FFB5C2',
+        'piggy-pink-soft': '#FFECEE',
+        'monkey-yellow': '#FFD166',
+        'monkey-yellow-soft': '#FFEFD3',
+        'mint-sage': '#A4D5AC',
+        'mint-sage-soft': '#CBFDD2',
+        'ink-outline': '#3A2D2F',
+        'primary': '#874D59',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFB5C2',
+        'on-primary-container': '#51212C',
+        'secondary': '#785A00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFD166',
+        'on-secondary-container': '#3F2E00',
+        'tertiary': '#3B6846',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#A4D5AC',
+        'on-tertiary-container': '#09381C',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'background': '#FFFDF7',
+        'on-background': '#1B1C19',
+        'surface': '#FFFDF7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FBF7EE',
+        'surface-container': '#F5EFE2',
+        'surface-container-high': '#EFE7D6',
+        'on-surface': '#1B1C19',
+        'surface-variant': '#F3DDE0',
+        'on-surface-variant': '#514345',
+        'outline': '#847375',
+        'outline-variant': '#D6C2C4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Cabin"', 'sans-serif'],
+        'label': ['"Cabin"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.9, 0.3, 1.1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Cabin:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface flex flex-col pb-gutter-xl">
+
+    <!-- Contextual Top Bar -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../pet-room-home/PetRoomHome.html" aria-label="Back to Pet Room" class="w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border-2 border-ink-outline border-b-4 inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </a>
+
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Pet Wardrobe</h1>
+
+      <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container border-2 border-ink-outline font-headline text-label-sm tabular-nums">
+        <span data-design-text-token="label-sm">6/12</span>
+      </span>
+    </header>
+
+    <!-- Category Tabs -->
+    <nav class="px-page-margin pb-gutter-md">
+      <div role="tablist" aria-label="Pet Wardrobe Categories" class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-full bg-surface-container border-2 border-ink-outline">
+        <button id="tab-pig-forms" type="button" role="tab" aria-selected="true" onclick="switchWardrobeTab(&#39;pig&#39;)" class="py-gutter-sm px-gutter-sm rounded-full bg-primary-container text-on-primary-container border-2 border-ink-outline font-headline text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Income Pig</span>
+        </button>
+        <button id="tab-monkey-forms" type="button" role="tab" aria-selected="false" onclick="switchWardrobeTab(&#39;monkey&#39;)" class="py-gutter-sm px-gutter-sm rounded-full text-on-surface-variant font-headline text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Monkey</span>
+        </button>
+        <button id="tab-achievements" type="button" role="tab" aria-selected="false" onclick="switchWardrobeTab(&#39;badges&#39;)" class="py-gutter-sm px-gutter-sm rounded-full text-on-surface-variant font-headline text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Duo Badges</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="px-page-margin flex-1">
+      <!-- Panel 1: Income Pig Forms -->
+      <section id="panel-pig-forms" class="grid grid-cols-2 gap-gutter-md">
+        <!-- Card 1: Office Worker Pig (Unlocked & Equipped) -->
+        <article class="rounded-lg bg-surface-container-lowest border-2 border-ink-outline border-b-4 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2l_mc69JnnkMHLAss-rRhgs1tozYhEEvGJupzwx9n87eIzlsXf0o748RcdsOi17NsqRJrJ6KctuC7jpmku1-2BQFWmZmJRz-3Y48X-Vzw2Uj_j_4eXnzTANmDJxXyLLpSZBiU8H8J_BlQP4pc4Pg0UqPNeGzcOoma3FwA4aUtT-YpLB38het5-LSSPBXjH6gKnrwHaMa3CdQx-F4cfe3soKpmwIMnVUCViXlZxdkBqbKhFIXaSciTubQ0mg" alt="Office Worker Pig" class="w-full h-32 object-cover rounded-DEFAULT border-2 border-ink-outline" data-stitch-original-src="01cc742d524bc6a9===../../images/pig_office_worker.jpg">
+            <span class="absolute top-2 left-2 px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container border-2 border-ink-outline font-headline text-label-sm">Equipped</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Office Worker</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lv.2 · Salary</p>
+          </div>
+          <div class="mt-auto flex flex-col gap-gutter-xs">
+            <div class="w-full h-2.5 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-full bg-primary-container"></div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">Unlocked!</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Banker Pig (Unlocked) -->
+        <article class="rounded-lg bg-surface-container-lowest border-2 border-ink-outline border-b-4 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYQZRQdAdFljOGQpilvKlpPFQwdZiGZ4I7L3ldGv78zUJWEs2MrvP8_66GMe_THjdtaWCY6nNF_J3fgnuwePw9PFsNUduJHt43QXMUFsmnphnTpyFWJuBE0EuXSRDW7Uiv0B2_ZiKqEqcnzzZFvLBv9HiNH21pVPqXMBNPHDZO1ElLb8ec5xMO25NRK2xLAFsSXFLVzZoRHqyYJY0ThoV3QVGHDMB_KSzfIfgsgDec0v5G4Q" alt="Banker Pig" class="w-full h-32 object-cover rounded-DEFAULT border-2 border-ink-outline" data-stitch-original-src="71f80d905598b3b5===../../images/pig_banker.jpg">
+            <span class="absolute top-2 left-2 px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container border-2 border-ink-outline font-headline text-label-sm">Unlocked</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Banker Pig</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lv.2 · Interest</p>
+          </div>
+          <div class="mt-auto flex flex-col gap-gutter-xs">
+            <div class="w-full h-2.5 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-full bg-tertiary-container"></div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-tertiary tabular-nums">100% Complete</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Artist Pig (In Progress) -->
+        <article class="rounded-lg bg-surface-container-low border-2 border-ink-outline border-b-4 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAWX5wF6mHZRZLX9TZScq6j0WxoEoBoLN6-ggQIc8Xa7FkY-nbyOgy-CddniYSoJaQmp-FniiHqRj0sx7ZbatIletbdMIvEFsX2qG7wlf-MhFQYaxiXN3NCJVC3NxS9EuPeOiEify6h0DwLAiP_93ijBV1QJ0tdgL2j44trBcNv6Gu5wCQNlG45ptsenvkrTJPx15IMW5DB5NDAcJSddV5g41mTgpDqTez3lN3y70QKahV4kpQ" alt="Artist Pig" class="w-full h-32 object-cover rounded-DEFAULT border-2 border-ink-outline opacity-80" data-stitch-original-src="66c94e295a4135ba===../../images/pig_artist.jpg">
+            <span class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-container-lowest border-2 border-ink-outline inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">lock</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Artist Pig</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lv.3 · Side Hustle</p>
+          </div>
+          <div class="mt-auto flex flex-col gap-gutter-xs">
+            <div class="w-full h-2.5 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-3/4 bg-primary-container"></div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">$450 / $600</span>
+          </div>
+        </article>
+
+        <!-- Card 4: Wall Street Bull Pig (Locked) -->
+        <article class="rounded-lg bg-surface-container-low border-2 border-ink-outline border-b-4 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5zvzYlek2HNsIayQP_7Wv_v5tSG4_rNDzlRsqS0bNU-JkIM4DjsBGe9xR5x1pxm_7y3n0IefmDdMvATBV6kr6yQjOoPvoaPJZbUYxK7TBqrWuyuoyksGHEfVy_xY6XqoFSLkS616jEjedBXPEioOiH3OjwhKbiNCZx6CBUbnR5-6WCsR0bzIXrJV0YpOy8Hl5E4MmoCzAiO5VNLQbTXQWj1E6_5oPNpHO_5AWBVkxWzg" alt="Wall Street Bull Pig" class="w-full h-32 object-cover rounded-DEFAULT border-2 border-ink-outline opacity-75" data-stitch-original-src="c6a112a5aaa83851===../../images/pig_bull.jpg">
+            <span class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-container-lowest border-2 border-ink-outline inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">lock</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Bull Pig</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lv.4 · Stocks</p>
+          </div>
+          <div class="mt-auto flex flex-col gap-gutter-xs">
+            <div class="w-full h-2.5 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-1/4 bg-primary-container"></div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">$1,200 / $5,000</span>
+          </div>
+        </article>
+        <!-- Card 5: Lucky Koi Pig (Locked) -->
+        <article class="rounded-lg bg-surface-container-low border-2 border-ink-outline border-b-4 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrbt36Omj1r0AZJI0Xbc7znB4e7J841VNmlC8RwJTccz-uv5IVCoDdMY7D3X450HzU0bUzHhsokAmNEOy7gRj4SmUS9T6UBPcA7mn7ECiq_pNiXd0iS9HQp5iooPkEkPVlfc7u4UUhfOZwDFk0VEp0Zv7dotXAiD9UNBUQYTAn1rNYQGTMZPFdRxwiM5O-24KRL6Z5KbWvcVSjRBRSmNLXADj5TKIUbiK0MiBWH8-kZSasopc0HWsk" alt="Lucky Koi Pig" class="w-full h-32 object-cover rounded-DEFAULT border-2 border-ink-outline opacity-80" data-stitch-original-src="4869bde8858fc621===../../images/pig_lucky_koi.jpg">
+            <span class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-container-lowest border-2 border-ink-outline inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">lock</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Lucky Koi Pig</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lv.3 · Bonus</p>
+          </div>
+          <div class="mt-auto flex flex-col gap-gutter-xs">
+            <div class="w-full h-2.5 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-1/2 bg-primary-container"></div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">$250 / $500</span>
+          </div>
+        </article>
+
+        <!-- Card 6: Landlord Pig (Locked) -->
+        <article class="rounded-lg bg-surface-container-low border-2 border-ink-outline border-b-4 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC9WYzqAOGy8r8bwpjK2o24DehboAp5ndv4LM7vZfZHdEvlgmED0XiHNkJdwrzb9O10sYDdFjMj1ZNTpV3z-arsSpSJAamEHYT7zhD0sGT5S56bw2jHVurTecorFtfdj3KJ9yeivCbnFcDCxZhHncauKw_J705uliuVpjjg_wgxlwS7jgdomtuGDMQJg-xYr7liMyO0og9WlXDa6e-zFj1GnSBXg46wXI8jFT1gkT3hc8IEaFgqyQ" alt="Landlord Pig" class="w-full h-32 object-cover rounded-DEFAULT border-2 border-ink-outline opacity-75" data-stitch-original-src="b0fe75840e746538===../../images/pig_landlord.jpg">
+            <span class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-container-lowest border-2 border-ink-outline inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">lock</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Landlord Pig</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lv.4 · Rental</p>
+          </div>
+          <div class="mt-auto flex flex-col gap-gutter-xs">
+            <div class="w-full h-2.5 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-1/5 bg-primary-container"></div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">$600 / $3,000</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Panel 2: Expense Monkey Forms -->
+      <section id="panel-monkey-forms" hidden class="grid grid-cols-2 gap-gutter-md">
+        <!-- Card 1: Cyber Geek Monkey (Equipped) -->
+        <article class="rounded-lg bg-surface-container-lowest border-2 border-ink-outline border-b-4 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkRcT7R5X3YDv08X9mvIJ-tYX7euhNxwH-K9cAP-m4wZOVuw54uCX5zTOvHsXeAnfENRsO0z1Wk9dMUTeaMUOCc4xJp0D4o4bUw3EJdHWsToxDGsSwAUE_BcW3tZVrtSZl3S2xWJb_oJXWHXJs7CrPbvIdccST4FLNZL0ldZQ6NW96VMHh-PdLkEMgnopg_3iz7U4PGahfVZosWBVlP5ltOIzxFKn28j3up6JispRI6slZIi3_" alt="Cyber Geek Monkey" class="w-full h-32 object-cover rounded-DEFAULT border-2 border-ink-outline" data-stitch-original-src="3f955420c6b3be53===../../images/monkey_cyber.jpg">
+            <span class="absolute top-2 left-2 px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border-2 border-ink-outline font-headline text-label-sm">Equipped</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Cyber Geek</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lv.3 · 3C &amp; Tech</p>
+          </div>
+          <div class="mt-auto flex flex-col gap-gutter-xs">
+            <div class="w-full h-2.5 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-full bg-secondary-container"></div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary tabular-nums">Unlocked!</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Foodie Monkey (Unlocked) -->
+        <article class="rounded-lg bg-surface-container-lowest border-2 border-ink-outline border-b-4 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDWTgsMFMcJSdwBgEojaj8n6SzFRsGs0O4JxjOSnWVVtcAKhHN-0HVIiRZ03Er78bZoz3MQKDbpz2oJN1lm97O-CBG_LL99a26pSiqjb9-OsKqA2-QOd5_gwC99JLb3TIKJ_orFGGOZYrTv3klAHnqnQFQnDpsFUNbfdMBpmeZoy8iYklvgBTtO-JhkDiW6rx_YLLTrqRsVLUjR2G8Vn80crTCqFskPLParLY5UJyNvHGTe9qVs0lg" alt="Foodie Monkey" class="w-full h-32 object-cover rounded-DEFAULT border-2 border-ink-outline" data-stitch-original-src="3b3fa073a188d115===../../images/monkey_foodie.jpg">
+            <span class="absolute top-2 left-2 px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container border-2 border-ink-outline font-headline text-label-sm">Unlocked</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Foodie Monkey</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lv.2 · Boba &amp; Food</p>
+          </div>
+          <div class="mt-auto flex flex-col gap-gutter-xs">
+            <div class="w-full h-2.5 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-full bg-tertiary-container"></div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-tertiary tabular-nums">Straw Equipped</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Bookworm Monkey (In Progress) -->
+        <article class="rounded-lg bg-surface-container-low border-2 border-ink-outline border-b-4 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrEaAxzQLn2P-MOvCqMhTLs_ycPZ3pw3O2WDFMkVz7vVOVOnpY8ABW5lqYKeU24nnwV-zvHwkLdXKcxJnOxBM38lHNFgZfc6cu9kkm9MFZVzDPaQvgRc7_78BpFy6ODiBGJFkNVytBE4qnbVACIZW7VhJuKrloyFK0LL0x3xTUzygAGVX41FKXH4hje-DHo17SkDb2ykEX9qwqzVH5WMcS61moQixWNrDvu3osN36PdKzv1uaXZ1O5DZg" alt="Bookworm Monkey" class="w-full h-32 object-cover rounded-DEFAULT border-2 border-ink-outline opacity-80" data-stitch-original-src="111a5aa65630bfe4===../../images/monkey_bookworm.jpg">
+            <span class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-container-lowest border-2 border-ink-outline inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">lock</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Bookworm</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lv.2 · Education</p>
+          </div>
+          <div class="mt-auto flex flex-col gap-gutter-xs">
+            <div class="w-full h-2.5 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-4/5 bg-secondary-container"></div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">4 / 5 Books</span>
+          </div>
+        </article>
+
+        <!-- Card 4: Fashionista Monkey (In Progress) -->
+        <article class="rounded-lg bg-surface-container-low border-2 border-ink-outline border-b-4 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAejvFVDYBLchUUxxLZW81eflvN52aUff3qQzElKxL7cPfCmtQIm2QImyMXYcHErIJL1FupadYq4d0-u-QMjdyrNC7NYfw7Ez_ETbU57T_W8QhtHkXkA2zOl6fz2ivTINeTGSAFPtcMGGeBwuCrWkjhu8IGGbjGVLteUFt-2z36s1qLR_7wokHtRATVD6dWJR4wAuqb4XUZ7qW2v_m_18UMUHeQqpGB3DkKAtRGoqw5tBz2g3AN1FekJfmJK-4" alt="Fashionista Monkey" class="w-full h-32 object-cover rounded-DEFAULT border-2 border-ink-outline opacity-80" data-stitch-original-src="325b2f388ea4ff34===../../images/monkey_fashionista.jpg">
+            <span class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-container-lowest border-2 border-ink-outline inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">lock</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Fashionista</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lv.3 · Shopping</p>
+          </div>
+          <div class="mt-auto flex flex-col gap-gutter-xs">
+            <div class="w-full h-2.5 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-3/5 bg-secondary-container"></div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">$180 / $300</span>
+          </div>
+        </article>
+
+        <!-- Card 5: Explorer Monkey (Locked) -->
+        <article class="rounded-lg bg-surface-container-low border-2 border-ink-outline border-b-4 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAL5eSY7adkAnx-gnPGxDbMEGxrEWn5WEW5oiK5UXUbsdzqZJsznjZ0O4oGtU4fZ7XsX9XpnVDThaNmwzU1JPExsjPCpPlYetTUfjsK4X2La3LU5IsyQLfarBp-y0u_jRK4KAhJpPl9htLky6mRrizGNePvaRqgQprSjfWcBnyShly0mDM4MqRMODoU01nD45bgaHFJMs8EMraHNC5SkuqO4un2tWO12sKJOVu23-bpr1xvw8LM4a3lTh8" alt="Explorer Monkey" class="w-full h-32 object-cover rounded-DEFAULT border-2 border-ink-outline opacity-75" data-stitch-original-src="6c2507c1835ca8a3===../../images/monkey_explorer.jpg">
+            <span class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-container-lowest border-2 border-ink-outline inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">lock</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Explorer</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lv.3 · Travel</p>
+          </div>
+          <div class="mt-auto flex flex-col gap-gutter-xs">
+            <div class="w-full h-2.5 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-1/5 bg-secondary-container"></div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">$120 / $500</span>
+          </div>
+        </article>
+
+        <!-- Card 6: Gym Bro Monkey (Locked) -->
+        <article class="rounded-lg bg-surface-container-low border-2 border-ink-outline border-b-4 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCvlO8JE11B7uGVvL_sVtC8kXnA3D1cyRXfALhtcHYiDGDhjUXMDmXWw61sxtt3j1no5RPDSGEnHLCoH3fx3eg-TVbiBtc56MJn2dDoq8hqLkOzaGlt7am-sMSZWZeSjUEqSkoW0iC9tHVR4ryKdi9JK7jDW3nAomwoZDQpw7wtx4I_wgrmkHNLh_oTd8i8_xE8SU20eh0q5kk58dMrgbCzc_yWVm_lfbdVVnCpxQ1rlDTqSU7ccujH" alt="Gym Bro Monkey" class="w-full h-32 object-cover rounded-DEFAULT border-2 border-ink-outline opacity-75" data-stitch-original-src="b8d495653de3eb62===../../images/monkey_gymbro.jpg">
+            <span class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-container-lowest border-2 border-ink-outline inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">lock</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Gym Bro</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lv.2 · Fitness</p>
+          </div>
+          <div class="mt-auto flex flex-col gap-gutter-xs">
+            <div class="w-full h-2.5 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-2/5 bg-secondary-container"></div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2 / 5 Workouts</span>
+          </div>
+        </article>
+
+        <!-- Card 7: Cozy Decorator Monkey (Locked) -->
+        <article class="rounded-lg bg-surface-container-low border-2 border-ink-outline border-b-4 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXDX1WJvIfqZoMT7rDsmxdBL4duAAg3a3LopJWS1QIxeFBNIGbr88LBRMw63NwHlXCWD4z6N2WIIUDAfZQZrp75WC1I7CW2BBNTNxdciP8IG9Y4FbNQvCwAGfnPGEMqvGbCuhioKqFzBayV0PGNUg6YpZ0RWkceHJmBH2-Z1ybg6wACc4jueNWkGG53_HsATc4M7MVKvqMRDEZkiQbwBa12QVBo9qWBEg98_n-VaKqLGeDZqPR2ERBf5Cd" alt="Cozy Decorator Monkey" class="w-full h-32 object-cover rounded-DEFAULT border-2 border-ink-outline opacity-75" data-stitch-original-src="33a550d475dea832===../../images/monkey_decorator.jpg">
+            <span class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-container-lowest border-2 border-ink-outline inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">lock</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Decorator</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lv.2 · Home &amp; Pets</p>
+          </div>
+          <div class="mt-auto flex flex-col gap-gutter-xs">
+            <div class="w-full h-2.5 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-1/3 bg-secondary-container"></div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">$80 / $240</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Panel 3: Duo Achievements -->
+      <section id="panel-achievements" hidden class="flex flex-col gap-gutter-md">
+        <!-- Achievement 1: Unlocked -->
+        <article class="rounded-lg bg-surface-container-lowest border-2 border-ink-outline border-b-4 p-gutter-md flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYyq5ksrsvZl93QoACyn-L9zoVP1NHGw-MbddLH6y0uuAj8yW4YjMbU5PxHhu1cM0V4CgcgEZrQaHONnC-Qfd5Hiq9JhRPDOVjZ8CyXxKGz6lodWCdnB3nHkqtV7pklWY_kMZRIkRYtoZN-PUIYHmosJUVJvdN_F_Qxi27nM3i1I5qRZzKWGp-02h0T0giEd29W_sr3uS6VXyYcTkrIhnYEFAD-2cvm0D7X_B1iIaprVeLkQ3Q_pM" alt="30% Savings Balance badge" class="w-14 h-14 rounded-DEFAULT object-cover border-2 border-ink-outline shrink-0" data-stitch-original-src="f568a2cda355555b===../../images/badge_savings.jpg">
+          <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">30% Savings Balance</h2>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container border border-ink-outline font-headline text-label-sm">Unlocked</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Keep Income Pig at least 30% ahead of Expense Monkey.</p>
+          </div>
+        </article>
+
+        <!-- Achievement 2: Boba Tycoon -->
+        <article class="rounded-lg bg-surface-container-lowest border-2 border-ink-outline border-b-4 p-gutter-md flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBchDmJFfh24tURlJ9vlnORCNkgw7oYs471PAumgmcHoqQcpoIFJZTez-sfckJYknSljCcch17xpb7-Vkgf0G-R69PAXw4TgMGclHhsi5Z253ND2dl_bjo1Kx5nFtbrXvsiQZIq2g4Ce3ylgupe_Gst7XW7RxFMZF0Wn9AdGkwbnSJ4zW5iXMT0RCLKkUVsRw7YIbI4sWqJTMKpmDHAzSOOm4IWpChqQEOARKeQhDVcew0b7QE" alt="Boba Tycoon badge" class="w-14 h-14 rounded-DEFAULT object-cover border-2 border-ink-outline shrink-0" data-stitch-original-src="e4c6b6633043815f===../../images/badge_boba.jpg">
+          <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Boba Tycoon</h2>
+              <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-surface-variant tabular-nums">4 / 5</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-4/5 bg-secondary-container"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Achievement 3: 3-Day No-Spend Zen -->
+        <article class="rounded-lg bg-surface-container-lowest border-2 border-ink-outline border-b-4 p-gutter-md flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8M7Kl1ljRozDiNAG8ZDZ8laY1UbMmUY3lCZIYMjcU8VhrWzp3T3Cc-YyCGwpl9mty9BKYU2TL486vO_s7s2onfe-CWM5L7Bz3BoQ2u0kre1EV-IWt6Ubbwj_6m3lvxuVIPfsJEjrWKcoMguasa__F5HbDzpSPonopB-84dF4Uwn3LTLrr_QiQ-7GNKnmC0DQ1q0PzPHrXndZ-SKfXGnL6Ru9kQ_bNnt7dmfNTj4geJ-g0FYah1Jk" alt="3-Day No-Spend Zen badge" class="w-14 h-14 rounded-DEFAULT object-cover border-2 border-ink-outline shrink-0" data-stitch-original-src="49e14f3c750e7d74===../../images/badge_nospend.jpg">
+          <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">3-Day No-Spend Zen</h2>
+              <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-surface-variant tabular-nums">2 / 3 Days</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-2/3 bg-primary-container"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Achievement 4: 30-Day Streak -->
+        <article class="rounded-lg bg-surface-container-lowest border-2 border-ink-outline border-b-4 p-gutter-md flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlyGgbDG7oX95r7dSy5JY3xDfagSlZzOWSA9p9XgxbWCfmhfABcRrrtijfWupm-U4ejczI-5jibQn1mY8A4-_SPfv0DPgl9ypjgGAMRLWZyM0jbVVyS0W0YkH1P4LReO9oMXkyidxQpNqGs0qacynIKjVCTWqqYLjRmri_etA1b5DjYAgrVWyzBZ53nuGuiP5ECGrv1_etQ_bK7QOyObIQ7BntLolPzJczupA7adnvEXn5N4i6MQ" alt="30-Day Streak badge" class="w-14 h-14 rounded-DEFAULT object-cover border-2 border-ink-outline shrink-0" data-stitch-original-src="393ef9b86eaa59b6===../../images/badge_streak.jpg">
+          <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">30-Day Streak</h2>
+              <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-surface-variant tabular-nums">18 / 30</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-container border border-ink-outline overflow-hidden">
+              <div class="h-full w-3/5 bg-tertiary-container"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    function switchWardrobeTab(tab) {
+      const pigPanel = document.getElementById('panel-pig-forms');
+      const monkeyPanel = document.getElementById('panel-monkey-forms');
+      const badgesPanel = document.getElementById('panel-achievements');
+
+      const tabPig = document.getElementById('tab-pig-forms');
+      const tabMonkey = document.getElementById('tab-monkey-forms');
+      const tabBadges = document.getElementById('tab-achievements');
+
+      const inactive = 'py-gutter-sm px-gutter-sm rounded-full text-on-surface-variant font-headline text-label-sm transition-colors duration-state-change';
+
+      pigPanel.hidden = tab !== 'pig';
+      monkeyPanel.hidden = tab !== 'monkey';
+      badgesPanel.hidden = tab !== 'badges';
+
+      tabPig.className = tab === 'pig'
+        ? 'py-gutter-sm px-gutter-sm rounded-full bg-primary-container text-on-primary-container border-2 border-ink-outline font-headline text-label-sm transition-colors duration-state-change'
+        : inactive;
+      tabMonkey.className = tab === 'monkey'
+        ? 'py-gutter-sm px-gutter-sm rounded-full bg-secondary-container text-on-secondary-container border-2 border-ink-outline font-headline text-label-sm transition-colors duration-state-change'
+        : inactive;
+      tabBadges.className = tab === 'badges'
+        ? 'py-gutter-sm px-gutter-sm rounded-full bg-tertiary-container text-on-tertiary-container border-2 border-ink-outline font-headline text-label-sm transition-colors duration-state-change'
+        : inactive;
+
+      tabPig.setAttribute('aria-selected', tab === 'pig');
+      tabMonkey.setAttribute('aria-selected', tab === 'monkey');
+      tabBadges.setAttribute('aria-selected', tab === 'badges');
+    }
+  </script>
+
+
+</body></html>

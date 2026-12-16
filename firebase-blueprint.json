@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Stores a user's active equipped pet evolutions and sync metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "equippedPigForm": {
+          "type": "string",
+          "description": "ID of the currently equipped Income Pig form."
+        },
+        "equippedMonkeyForm": {
+          "type": "string",
+          "description": "ID of the currently equipped Expense Monkey form."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["uid", "equippedPigForm", "equippedMonkeyForm", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A personal income (Feed Pig) or expense (Spoil Monkey) ledger entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Document ID matching the Firestore document path variable."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["income", "expense"],
+          "description": "Whether this transaction feeds the Income Pig or spoils the Expense Monkey."
+        },
+        "category": {
+          "type": "string",
+          "description": "Transaction category key (e.g. Salary, Boba, 3C/Tech)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display label for the transaction."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Positive numeric dollar amount."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Month key in YYYY-MM format (e.g. 2026-12)."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Date key in YYYY-MM-DD format for chronological grouping."
+        },
+        "dateLabel": {
+          "type": "string",
+          "description": "Human-readable group heading (e.g. Today · Dec 15)."
+        },
+        "timeLabel": {
+          "type": "string",
+          "description": "Time label shown on the transaction row (e.g. 9:00 AM)."
+        },
+        "petFormLabel": {
+          "type": "string",
+          "description": "Associated pet form label (e.g. Office Pig, Foodie Monkey)."
+        },
+        "icon": {
+          "type": "string",
+          "description": "Material Symbols icon identifier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when transaction was created."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "type",
+        "category",
+        "title",
+        "amount",
+        "monthKey",
+        "dateKey",
+        "dateLabel",
+        "timeLabel",
+        "petFormLabel",
+        "icon",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user PocketPets profile storing equipped pet forms."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Per-user subcollection of income and expense transactions."
+    }
+  }
+}

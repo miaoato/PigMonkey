@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Add Transaction — PocketPets</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="62b2e0fd687858af===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FFFDF7',
+        'piggy-pink': '#FFB5C2',
+        'piggy-pink-soft': '#FFECEE',
+        'monkey-yellow': '#FFD166',
+        'monkey-yellow-soft': '#FFEFD3',
+        'mint-sage': '#A4D5AC',
+        'mint-sage-soft': '#CBFDD2',
+        'ink-outline': '#3A2D2F',
+        'primary': '#874D59',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFB5C2',
+        'on-primary-container': '#51212C',
+        'secondary': '#785A00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFD166',
+        'on-secondary-container': '#3F2E00',
+        'tertiary': '#3B6846',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#A4D5AC',
+        'on-tertiary-container': '#09381C',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'background': '#FFFDF7',
+        'on-background': '#1B1C19',
+        'surface': '#FFFDF7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FBF7EE',
+        'surface-container': '#F5EFE2',
+        'surface-container-high': '#EFE7D6',
+        'on-surface': '#1B1C19',
+        'surface-variant': '#F3DDE0',
+        'on-surface-variant': '#514345',
+        'outline': '#847375',
+        'outline-variant': '#D6C2C4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Cabin"', 'sans-serif'],
+        'label': ['"Cabin"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.9, 0.3, 1.1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Cabin:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-high text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface-container-high flex flex-col justify-end relative">
+
+    <!-- Dimmed Top Peek of Pet Room -->
+    <div class="px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between">
+      <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-surface-variant">Dec 2026 · Net +$1,840.50</span>
+      <a href="../pet-room-home/PetRoomHome.html" aria-label="Close transaction sheet" class="w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface border-2 border-ink-outline border-b-4 inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </a>
+    </div>
+
+    <!-- Bottom Sheet Container -->
+    <main class="rounded-t-xl bg-surface border-t-2 border-x-2 border-ink-outline px-page-margin pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-md">
+      <!-- Grabber Handle -->
+      <div class="w-12 h-1.5 rounded-full bg-outline-variant mx-auto"></div>
+
+      <!-- Segmented Toggle: Feed Pig (Income) vs Spoil Monkey (Expense) -->
+      <div role="tablist" aria-label="Transaction Type" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-full bg-surface-container border-2 border-ink-outline">
+        <button id="tab-feed-pig" type="button" role="tab" aria-selected="true" onclick="setMode(&#39;income&#39;)" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-full bg-primary-container text-on-primary-container border-2 border-ink-outline font-headline text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">savings</span>
+          <span data-design-text-token="label-lg">Feed Pig</span>
+        </button>
+        <button id="tab-spoil-monkey" type="button" role="tab" aria-selected="false" onclick="setMode(&#39;expense&#39;)" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-full text-on-surface-variant font-headline text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-lg">Spoil Monkey</span>
+        </button>
+      </div>
+
+      <!-- Live Pet Mini-Preview Card -->
+      <div id="preview-card" class="rounded-lg bg-piggy-pink-soft border-2 border-ink-outline p-gutter-md flex items-center gap-gutter-md">
+        <img id="preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrA2l_mc69JnnkMHLAss-rRhgs1tozYhEEvGJupzwx9n87eIzlsXf0o748RcdsOi17NsqRJrJ6KctuC7jpmku1-2BQFWmZmJRz-3Y48X-Vzw2Uj_j_4eXnzTANmDJxXyLLpSZBiU8H8J_BlQP4pc4Pg0UqPNeGzcOoma3FwA4aUtT-YpLB38het5-LSSPBXjH6gKnrwHaMa3CdQx-F4cfe3soKpmwIMnVUCViXlZxdkBqbKhFIXaSciTubQ0mg" alt="Pet evolution preview" class="w-14 h-14 rounded-DEFAULT object-cover border-2 border-ink-outline shrink-0" data-stitch-original-src="01cc742d524bc6a9===../../images/pig_office_worker.jpg">
+        <div class="min-w-0 flex-1">
+          <p id="preview-title" data-design-text-token="label-lg" class="font-headline text-label-lg text-on-primary-container">Office Worker Pig reacts!</p>
+          <p id="preview-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container text-pretty">Salary boosts chubbiness &amp; adds shiny coins!</p>
+        </div>
+      </div>
+
+      <!-- Amount Display -->
+      <div class="rounded-lg bg-surface-container-lowest border-2 border-ink-outline py-gutter-md px-gutter-lg flex items-center justify-between">
+        <span id="amount-prefix" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary">+$</span>
+        <span id="amount-display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tabular-nums">45.00</span>
+      </div>
+
+      <!-- Horizontal Scrollable Category Grid -->
+      <div class="flex flex-col gap-gutter-xs">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Choose Category</p>
+
+        <!-- Income Categories -->
+        <div id="cats-income" class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+          <button type="button" onclick="selectCat(this, &#39;Salary&#39;, &#39;Office Worker Pig reacts!&#39;, &#39;Salary boosts chubbiness &amp; adds shiny coins!&#39;, &#39;../../images/pig_office_worker.jpg&#39;)" class="cat-chip shrink-0 flex flex-col items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-primary-container text-on-primary-container border-2 border-ink-outline">
+            <span class="material-symbols-outlined text-[20px]">work</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm">Salary</span>
+          </button>
+          <button type="button" onclick="selectCat(this, &#39;Bank Interest&#39;, &#39;Banker Pig unlocks!&#39;, &#39;Green visor &amp; gold coin stack ready!&#39;, &#39;../../images/pig_banker.jpg&#39;)" class="cat-chip shrink-0 flex flex-col items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest text-on-surface border-2 border-ink-outline">
+            <span class="material-symbols-outlined text-[20px]">account_balance</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm">Interest</span>
+          </button>
+          <button type="button" onclick="selectCat(this, &#39;Side Hustle&#39;, &#39;Artist Pig appears!&#39;, &#39;Beret &amp; drawing tablet equipped!&#39;, &#39;../../images/pig_artist.jpg&#39;)" class="cat-chip shrink-0 flex flex-col items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest text-on-surface border-2 border-ink-outline">
+            <span class="material-symbols-outlined text-[20px]">palette</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm">Hustle</span>
+          </button>
+          <button type="button" onclick="selectCat(this, &#39;Bonus&#39;, &#39;Lucky Koi Pig!&#39;, &#39;Equips lucky red cape &amp; tangerine!&#39;, &#39;../../images/pig_lucky_koi.jpg&#39;)" class="cat-chip shrink-0 flex flex-col items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest text-on-surface border-2 border-ink-outline">
+            <span class="material-symbols-outlined text-[20px]">redeem</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm">Bonus</span>
+          </button>
+          <button type="button" onclick="selectCat(this, &#39;Investment&#39;, &#39;Wall Street Bull Pig!&#39;, &#39;Crisp suit &amp; rising gold bar!&#39;, &#39;../../images/pig_bull.jpg&#39;)" class="cat-chip shrink-0 flex flex-col items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest text-on-surface border-2 border-ink-outline">
+            <span class="material-symbols-outlined text-[20px]">trending_up</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm">Stocks</span>
+          </button>
+          <button type="button" onclick="selectCat(this, &#39;Rental&#39;, &#39;Landlord Pig!&#39;, &#39;Cozy lounge robe &amp; key ring!&#39;, &#39;../../images/pig_landlord.jpg&#39;)" class="cat-chip shrink-0 flex flex-col items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest text-on-surface border-2 border-ink-outline">
+            <span class="material-symbols-outlined text-[20px]">key</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm">Rental</span>
+          </button>
+        </div>
+
+        <!-- Expense Categories -->
+        <div id="cats-expense" hidden class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+          <button type="button" onclick="selectCat(this, &#39;Boba&#39;, &#39;Foodie Monkey sips!&#39;, &#39;Adds a striped boba straw accessory!&#39;, &#39;../../images/monkey_foodie.jpg&#39;)" class="cat-chip shrink-0 flex flex-col items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-secondary-container text-on-secondary-container border-2 border-ink-outline">
+            <span class="material-symbols-outlined text-[20px]">local_cafe</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm">Boba</span>
+          </button>
+          <button type="button" onclick="selectCat(this, &#39;Food&#39;, &#39;Chubby Foodie Monkey!&#39;, &#39;Surrounded by burgers &amp; snacks!&#39;, &#39;../../images/monkey_foodie.jpg&#39;)" class="cat-chip shrink-0 flex flex-col items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest text-on-surface border-2 border-ink-outline">
+            <span class="material-symbols-outlined text-[20px]">lunch_dining</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm">Food</span>
+          </button>
+          <button type="button" onclick="selectCat(this, &#39;3C/Tech&#39;, &#39;Cyber Geek Monkey!&#39;, &#39;Glowing headphones &amp; VR goggles!&#39;, &#39;../../images/monkey_cyber.jpg&#39;)" class="cat-chip shrink-0 flex flex-col items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest text-on-surface border-2 border-ink-outline">
+            <span class="material-symbols-outlined text-[20px]">headphones</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm">3C/Tech</span>
+          </button>
+          <button type="button" onclick="selectCat(this, &#39;Books&#39;, &#39;Bookworm Monkey!&#39;, &#39;Cozy knit sweater &amp; reading lamp!&#39;, &#39;../../images/monkey_bookworm.jpg&#39;)" class="cat-chip shrink-0 flex flex-col items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest text-on-surface border-2 border-ink-outline">
+            <span class="material-symbols-outlined text-[20px]">menu_book</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm">Books</span>
+          </button>
+          <button type="button" onclick="selectCat(this, &#39;Shopping&#39;, &#39;Fashionista Monkey!&#39;, &#39;Star sunglasses &amp; trendy bags!&#39;, &#39;../../images/monkey_fashionista.jpg&#39;)" class="cat-chip shrink-0 flex flex-col items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest text-on-surface border-2 border-ink-outline">
+            <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm">Shopping</span>
+          </button>
+          <button type="button" onclick="selectCat(this, &#39;Travel&#39;, &#39;Explorer Monkey!&#39;, &#39;Bucket hat &amp; polaroid camera!&#39;, &#39;../../images/monkey_explorer.jpg&#39;)" class="cat-chip shrink-0 flex flex-col items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest text-on-surface border-2 border-ink-outline">
+            <span class="material-symbols-outlined text-[20px]">flight</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm">Travel</span>
+          </button>
+          <button type="button" onclick="selectCat(this, &#39;Fitness&#39;, &#39;Gym Bro Monkey!&#39;, &#39;Headband &amp; tiny dumbbell!&#39;, &#39;../../images/monkey_gymbro.jpg&#39;)" class="cat-chip shrink-0 flex flex-col items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest text-on-surface border-2 border-ink-outline">
+            <span class="material-symbols-outlined text-[20px]">fitness_center</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm">Fitness</span>
+          </button>
+          <button type="button" onclick="selectCat(this, &#39;Home/Pets&#39;, &#39;Cozy Decorator!&#39;, &#39;Potted plants &amp; scented candles!&#39;, &#39;../../images/monkey_decorator.jpg&#39;)" class="cat-chip shrink-0 flex flex-col items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest text-on-surface border-2 border-ink-outline">
+            <span class="material-symbols-outlined text-[20px]">potted_plant</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm">Home</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Custom Playful Tactile Numeric Keypad -->
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <button type="button" onclick="pressKey(&#39;1&#39;)" class="h-12 rounded-DEFAULT bg-surface-container-lowest border-2 border-ink-outline border-b-4 font-headline text-headline-md text-on-surface active:translate-y-0.5 active:border-b-2">1</button>
+        <button type="button" onclick="pressKey(&#39;2&#39;)" class="h-12 rounded-DEFAULT bg-surface-container-lowest border-2 border-ink-outline border-b-4 font-headline text-headline-md text-on-surface active:translate-y-0.5 active:border-b-2">2</button>
+        <button type="button" onclick="pressKey(&#39;3&#39;)" class="h-12 rounded-DEFAULT bg-surface-container-lowest border-2 border-ink-outline border-b-4 font-headline text-headline-md text-on-surface active:translate-y-0.5 active:border-b-2">3</button>
+        <button type="button" onclick="pressKey(&#39;4&#39;)" class="h-12 rounded-DEFAULT bg-surface-container-lowest border-2 border-ink-outline border-b-4 font-headline text-headline-md text-on-surface active:translate-y-0.5 active:border-b-2">4</button>
+        <button type="button" onclick="pressKey(&#39;5&#39;)" class="h-12 rounded-DEFAULT bg-surface-container-lowest border-2 border-ink-outline border-b-4 font-headline text-headline-md text-on-surface active:translate-y-0.5 active:border-b-2">5</button>
+        <button type="button" onclick="pressKey(&#39;6&#39;)" class="h-12 rounded-DEFAULT bg-surface-container-lowest border-2 border-ink-outline border-b-4 font-headline text-headline-md text-on-surface active:translate-y-0.5 active:border-b-2">6</button>
+        <button type="button" onclick="pressKey(&#39;7&#39;)" class="h-12 rounded-DEFAULT bg-surface-container-lowest border-2 border-ink-outline border-b-4 font-headline text-headline-md text-on-surface active:translate-y-0.5 active:border-b-2">7</button>
+        <button type="button" onclick="pressKey(&#39;8&#39;)" class="h-12 rounded-DEFAULT bg-surface-container-lowest border-2 border-ink-outline border-b-4 font-headline text-headline-md text-on-surface active:translate-y-0.5 active:border-b-2">8</button>
+        <button type="button" onclick="pressKey(&#39;9&#39;)" class="h-12 rounded-DEFAULT bg-surface-container-lowest border-2 border-ink-outline border-b-4 font-headline text-headline-md text-on-surface active:translate-y-0.5 active:border-b-2">9</button>
+        <button type="button" onclick="pressKey(&#39;.&#39;)" class="h-12 rounded-DEFAULT bg-surface-container border-2 border-ink-outline border-b-4 font-headline text-headline-md text-on-surface active:translate-y-0.5 active:border-b-2">.</button>
+        <button type="button" onclick="pressKey(&#39;0&#39;)" class="h-12 rounded-DEFAULT bg-surface-container-lowest border-2 border-ink-outline border-b-4 font-headline text-headline-md text-on-surface active:translate-y-0.5 active:border-b-2">0</button>
+        <button type="button" onclick="backspace()" aria-label="Delete digit" class="h-12 rounded-DEFAULT bg-surface-container border-2 border-ink-outline border-b-4 font-headline text-headline-md text-on-surface inline-flex items-center justify-center active:translate-y-0.5 active:border-b-2">
+          <span class="material-symbols-outlined text-[22px]">backspace</span>
+        </button>
+      </div>
+
+      <!-- Primary Save CTA -->
+      <a id="save-cta" href="../pet-room-home/PetRoomHome.html" class="w-full py-gutter-md rounded-full bg-primary-container text-on-primary-container border-2 border-ink-outline border-b-4 font-headline text-title-md inline-flex items-center justify-center gap-gutter-sm active:translate-y-0.5 active:border-b-2">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">savings</span>
+        <span id="save-cta-label" data-design-text-token="title-md">Feed Pig +$45.00</span>
+      </a>
+    </main>
+
+  </div>
+
+  <script data-stitch-original-script="01cc742d524bc6a9===../../images/pig_office_worker.jpg|||3b3fa073a188d115===../../images/monkey_foodie.jpg">
+    let currentMode = 'income';
+    let rawAmount = '45.00';
+
+    function updateDisplay() {
+      document.getElementById('amount-display').textContent = rawAmount || '0';
+      const prefix = currentMode === 'income' ? '+$' : '-$';
+      const action = currentMode === 'income' ? 'Feed Pig ' : 'Spoil Monkey ';
+      document.getElementById('save-cta-label').textContent = action + prefix + (rawAmount || '0');
+    }
+
+    function pressKey(k) {
+      if (rawAmount === '45.00') rawAmount = '';
+      if (k === '.' && rawAmount.includes('.')) return;
+      if (rawAmount.length >= 8) return;
+      rawAmount += k;
+      updateDisplay();
+    }
+
+    function backspace() {
+      rawAmount = rawAmount.slice(0, -1);
+      updateDisplay();
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      const tabFeed = document.getElementById('tab-feed-pig');
+      const tabSpoil = document.getElementById('tab-spoil-monkey');
+      const catsInc = document.getElementById('cats-income');
+      const catsExp = document.getElementById('cats-expense');
+      const previewCard = document.getElementById('preview-card');
+      const previewImg = document.getElementById('preview-img');
+      const previewTitle = document.getElementById('preview-title');
+      const previewDesc = document.getElementById('preview-desc');
+      const prefix = document.getElementById('amount-prefix');
+      const cta = document.getElementById('save-cta');
+
+      if (mode === 'income') {
+        tabFeed.className = 'inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-full bg-primary-container text-on-primary-container border-2 border-ink-outline font-headline text-label-lg';
+        tabSpoil.className = 'inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-full text-on-surface-variant font-headline text-label-lg';
+        catsInc.hidden = false;
+        catsExp.hidden = true;
+        previewCard.className = 'rounded-lg bg-piggy-pink-soft border-2 border-ink-outline p-gutter-md flex items-center gap-gutter-md';
+        previewTitle.className = 'font-headline text-label-lg text-on-primary-container';
+        previewDesc.className = 'font-body text-body-md text-on-primary-container text-pretty';
+        previewImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrA2l_mc69JnnkMHLAss-rRhgs1tozYhEEvGJupzwx9n87eIzlsXf0o748RcdsOi17NsqRJrJ6KctuC7jpmku1-2BQFWmZmJRz-3Y48X-Vzw2Uj_j_4eXnzTANmDJxXyLLpSZBiU8H8J_BlQP4pc4Pg0UqPNeGzcOoma3FwA4aUtT-YpLB38het5-LSSPBXjH6gKnrwHaMa3CdQx-F4cfe3soKpmwIMnVUCViXlZxdkBqbKhFIXaSciTubQ0mg';
+        previewTitle.textContent = 'Office Worker Pig reacts!';
+        previewDesc.textContent = 'Salary boosts chubbiness & adds shiny coins!';
+        prefix.textContent = '+$';
+        prefix.className = 'font-headline text-headline-lg text-primary';
+        cta.className = 'w-full py-gutter-md rounded-full bg-primary-container text-on-primary-container border-2 border-ink-outline border-b-4 font-headline text-title-md inline-flex items-center justify-center gap-gutter-sm';
+      } else {
+        tabSpoil.className = 'inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-full bg-secondary-container text-on-secondary-container border-2 border-ink-outline font-headline text-label-lg';
+        tabFeed.className = 'inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-full text-on-surface-variant font-headline text-label-lg';
+        catsInc.hidden = true;
+        catsExp.hidden = false;
+        previewCard.className = 'rounded-lg bg-monkey-yellow-soft border-2 border-ink-outline p-gutter-md flex items-center gap-gutter-md';
+        previewTitle.className = 'font-headline text-label-lg text-on-secondary-container';
+        previewDesc.className = 'font-body text-body-md text-on-secondary-container text-pretty';
+        previewImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDWTgsMFMcJSdwBgEojaj8n6SzFRsGs0O4JxjOSnWVVtcAKhHN-0HVIiRZ03Er78bZoz3MQKDbpz2oJN1lm97O-CBG_LL99a26pSiqjb9-OsKqA2-QOd5_gwC99JLb3TIKJ_orFGGOZYrTv3klAHnqnQFQnDpsFUNbfdMBpmeZoy8iYklvgBTtO-JhkDiW6rx_YLLTrqRsVLUjR2G8Vn80crTCqFskPLParLY5UJyNvHGTe9qVs0lg';
+        previewTitle.textContent = 'Foodie Monkey sips!';
+        previewDesc.textContent = 'Adds a striped boba straw accessory!';
+        prefix.textContent = '-$';
+        prefix.className = 'font-headline text-headline-lg text-secondary';
+        cta.className = 'w-full py-gutter-md rounded-full bg-secondary-container text-on-secondary-container border-2 border-ink-outline border-b-4 font-headline text-title-md inline-flex items-center justify-center gap-gutter-sm';
+      }
+      updateDisplay();
+    }
+
+    function selectCat(btn, name, title, desc, img) {
+      const parent = btn.parentElement;
+      const chips = parent.querySelectorAll('.cat-chip');
+      chips.forEach(c => {
+        c.className = 'cat-chip shrink-0 flex flex-col items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface-container-lowest text-on-surface border-2 border-ink-outline';
+      });
+      if (currentMode === 'income') {
+        btn.className = 'cat-chip shrink-0 flex flex-col items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-primary-container text-on-primary-container border-2 border-ink-outline';
+      } else {
+        btn.className = 'cat-chip shrink-0 flex flex-col items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-secondary-container text-on-secondary-container border-2 border-ink-outline';
+      }
+      document.getElementById('preview-title').textContent = title;
+      document.getElementById('preview-desc').textContent = desc;
+      document.getElementById('preview-img').src = img;
+    }
+  </script>
+
+
+</body></html>

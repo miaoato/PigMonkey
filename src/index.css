@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-warm-cream: #FFFDF7;
+  --color-piggy-pink: #FFB5C2;
+  --color-piggy-pink-soft: #FFECEE;
+  --color-monkey-yellow: #FFD166;
+  --color-monkey-yellow-soft: #FFEFD3;
+  --color-mint-sage: #A4D5AC;
+  --color-mint-sage-soft: #CBFDD2;
+  --color-ink-outline: #3A2D2F;
+  --color-primary: #874D59;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #FFB5C2;
+  --color-on-primary-container: #51212C;
+  --color-secondary: #785A00;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #FFD166;
+  --color-on-secondary-container: #3F2E00;
+  --color-tertiary: #3B6846;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #A4D5AC;
+  --color-on-tertiary-container: #09381C;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #690005;
+  --color-background: #FFFDF7;
+  --color-on-background: #1B1C19;
+  --color-surface: #FFFDF7;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #FBF7EE;
+  --color-surface-container: #F5EFE2;
+  --color-surface-container-high: #EFE7D6;
+  --color-on-surface: #1B1C19;
+  --color-surface-variant: #F3DDE0;
+  --color-on-surface-variant: #514345;
+  --color-outline: #847375;
+  --color-outline-variant: #D6C2C4;
+
+  --radius-sm: 8px;
+  --radius-DEFAULT: 16px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 16px;
+
+  --font-display: "Fredoka", sans-serif;
+  --font-headline: "Fredoka", sans-serif;
+  --font-title: "Fredoka", sans-serif;
+  --font-body: "Cabin", sans-serif;
+  --font-label: "Cabin", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbar for horizontal category strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Room &amp; Dashboard — PocketPets</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="62b2e0fd687858af===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FFFDF7',
+        'piggy-pink': '#FFB5C2',
+        'piggy-pink-soft': '#FFECEE',
+        'monkey-yellow': '#FFD166',
+        'monkey-yellow-soft': '#FFEFD3',
+        'mint-sage': '#A4D5AC',
+        'mint-sage-soft': '#CBFDD2',
+        'ink-outline': '#3A2D2F',
+        'primary': '#874D59',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFB5C2',
+        'on-primary-container': '#51212C',
+        'secondary': '#785A00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFD166',
+        'on-secondary-container': '#3F2E00',
+        'tertiary': '#3B6846',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#A4D5AC',
+        'on-tertiary-container': '#09381C',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'background': '#FFFDF7',
+        'on-background': '#1B1C19',
+        'surface': '#FFFDF7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FBF7EE',
+        'surface-container': '#F5EFE2',
+        'surface-container-high': '#EFE7D6',
+        'on-surface': '#1B1C19',
+        'surface-variant': '#F3DDE0',
+        'on-surface-variant': '#514345',
+        'outline': '#847375',
+        'outline-variant': '#D6C2C4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Cabin"', 'sans-serif'],
+        'label': ['"Cabin"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.9, 0.3, 1.1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Cabin:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface flex flex-col relative pb-24">
+
+    <!-- Top Bar -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../transaction-history/TransactionHistory.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border-2 border-ink-outline border-b-4 font-headline text-label-lg text-on-surface">
+        <span data-design-text-token="label-lg">Dec 2026</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+      </a>
+
+      <!-- Net Balance Pill Badge -->
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container border-2 border-ink-outline font-headline text-label-lg tabular-nums">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">account_balance_wallet</span>
+        <span data-design-text-token="label-lg">+$1,840.50</span>
+      </div>
+
+      <!-- View Toggle (Pet Room vs Analytics) -->
+      <div class="inline-flex items-center p-gutter-xs rounded-full bg-surface-container border-2 border-ink-outline" role="tablist" aria-label="Home View Mode">
+        <button id="btn-room-view" type="button" role="tab" aria-selected="true" aria-label="Pet Room View" onclick="switchHomeView(&#39;room&#39;)" class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container border-2 border-ink-outline inline-flex items-center justify-center transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]">pets</span>
+        </button>
+        <button id="btn-analytics-view" type="button" role="tab" aria-selected="false" aria-label="Analytics View" onclick="switchHomeView(&#39;analytics&#39;)" class="w-8 h-8 rounded-full text-on-surface-variant inline-flex items-center justify-center transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]">bar_chart</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Center Stage: Interactive Dual-Pet Room (Top 60%) -->
+    <main class="flex-1 flex flex-col gap-gutter-md px-page-margin">
+      <section id="panel-room-view" class="flex flex-col gap-gutter-md">
+        <div class="relative rounded-xl bg-surface-container-low border-2 border-ink-outline border-b-4 overflow-hidden">
+          <!-- Room Top Quick Strip -->
+          <div class="px-gutter-md pt-gutter-md pb-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-piggy-pink-soft text-on-primary-container border-2 border-ink-outline font-headline text-label-sm">
+              <span data-design-text-token="label-sm">Lv.2 Office Pig</span>
+            </span>
+            <a href="../pet-wardrobe-gallery/PetWardrobeGallery.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface border-2 border-ink-outline font-headline text-label-sm hover:bg-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">checkroom</span>
+              <span data-design-text-token="label-sm">Closet</span>
+            </a>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-monkey-yellow-soft text-on-secondary-container border-2 border-ink-outline font-headline text-label-sm">
+              <span data-design-text-token="label-sm">Lv.3 Cyber Foodie</span>
+            </span>
+          </div>
+
+          <!-- Speech Bubbles Row -->
+          <div class="px-gutter-md py-gutter-xs grid grid-cols-2 gap-gutter-sm">
+            <button type="button" onclick="cycleSpeech(&#39;pig&#39;)" class="text-left p-gutter-sm rounded-md bg-surface-container-lowest border-2 border-ink-outline transition-transform duration-state-change active:scale-95">
+              <p id="pig-speech" data-design-text-token="label-sm" class="font-headline text-label-sm text-on-primary-container text-pretty">&#34;Payday! Feeling heavy!&#34;</p>
+            </button>
+            <button type="button" onclick="cycleSpeech(&#39;monkey&#39;)" class="text-left p-gutter-sm rounded-md bg-surface-container-lowest border-2 border-ink-outline transition-transform duration-state-change active:scale-95">
+              <p id="monkey-speech" data-design-text-token="label-sm" class="font-headline text-label-sm text-on-secondary-container text-pretty">&#34;Love these headphones &amp; boba!&#34;</p>
+            </button>
+          </div>
+
+          <!-- Illustrated Living Room -->
+          <div class="px-gutter-sm pb-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfhk8z01oX1aiYiCHMBcGG8Y4FVyWXMFIXDS7_fdr0-QV5FwW8NPlQzeRoeRU_YgaqJifZyQjgjRXTTPRpsntDwOcAAGkQ6kRQJ7x-og2TT561wV4JbS6Mo4lky-v7L0oOO140ePaYQRXWK1iz_SQDtB0IJk8B70DOsu1dVbK_x6SOa57DKxllTHIxos_t1UHfeFSKHHeWnUm1f42ol3Ei7S8MLp14pa0N_RLwKsFO9n1Sb1_47y4N" alt="Cozy living room shared by Office Worker Pig on the left and Cyber Foodie Monkey on the right" class="w-full h-56 object-cover rounded-lg border-2 border-ink-outline" data-stitch-original-src="4eab223509f53852===../../images/dual_pet_room.jpg">
+          </div>
+        </div>
+      </section>
+
+      <!-- Analytics View (Hidden by Default) -->
+      <section id="panel-analytics-view" hidden class="rounded-xl bg-surface-container-lowest border-2 border-ink-outline border-b-4 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">December Breakdown</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Savings Rate 43%</span>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between text-body-md">
+              <span data-design-text-token="body-md" class="font-body text-on-surface">Salary &amp; Side Hustle (Pig)</span>
+              <span data-design-text-token="label-lg" class="font-headline text-on-primary-container tabular-nums">+$4,250.00</span>
+            </div>
+            <div class="w-full h-4 rounded-full bg-surface-container border-2 border-ink-outline overflow-hidden">
+              <div class="h-full w-4/5 bg-primary-container"></div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between text-body-md">
+              <span data-design-text-token="body-md" class="font-body text-on-surface">Tech &amp; Boba (Monkey)</span>
+              <span data-design-text-token="label-lg" class="font-headline text-on-secondary-container tabular-nums">-$2,409.50</span>
+            </div>
+            <div class="w-full h-4 rounded-full bg-surface-container border-2 border-ink-outline overflow-hidden">
+              <div class="h-full w-3/5 bg-secondary-container"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Summary Pills Row -->
+      <section class="grid grid-cols-2 gap-gutter-md">
+        <div class="rounded-lg bg-piggy-pink-soft border-2 border-ink-outline border-b-4 p-gutter-md flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full bg-primary-container border-2 border-ink-outline flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-on-primary-container">savings</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">Total Income</p>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-primary-container tabular-nums">+$4,250.00</p>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-monkey-yellow-soft border-2 border-ink-outline border-b-4 p-gutter-md flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full bg-secondary-container border-2 border-ink-outline flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-on-secondary-container">shopping_bag</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary-container">Total Expense</p>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-secondary-container tabular-nums">-$2,409.50</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Today's Recent Transactions Card -->
+      <section class="rounded-xl bg-surface-container-lowest border-2 border-ink-outline border-b-4 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Today&#39;s Log</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">4 entries</span>
+        </div>
+
+        <ul class="flex flex-col gap-gutter-md">
+          <li class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-DEFAULT bg-piggy-pink-soft border-2 border-ink-outline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-on-primary-container">work</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Salary Deposit</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">9:00 AM · Office Pig</p>
+              </div>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums shrink-0">+$3,200.00</span>
+          </li>
+
+          <li class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-DEFAULT bg-monkey-yellow-soft border-2 border-ink-outline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-on-secondary-container">local_cafe</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Taro Boba &amp; Croissant</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">2:15 PM · Foodie Monkey</p>
+              </div>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-secondary tabular-nums shrink-0">-$12.50</span>
+          </li>
+
+          <li class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-DEFAULT bg-monkey-yellow-soft border-2 border-ink-outline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-on-secondary-container">headphones</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Wireless Headphones</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">4:40 PM · Cyber Monkey</p>
+              </div>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-secondary tabular-nums shrink-0">-$189.00</span>
+          </li>
+
+          <li class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-DEFAULT bg-piggy-pink-soft border-2 border-ink-outline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-on-primary-container">palette</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Freelance Icon Pack</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">6:10 PM · Side Hustle</p>
+              </div>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums shrink-0">+$450.00</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Prominent Central "+" Floating Action Button -->
+    <div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-20">
+      <a href="../quick-add-transaction/QuickAddTransaction.html" aria-label="Log a transaction" class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container border-2 border-ink-outline border-b-4 inline-flex items-center justify-center transition-transform duration-state-change hover:-translate-y-0.5 active:translate-y-0.5 active:border-b-2">
+        <span class="material-symbols-outlined text-[32px]">add</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    const pigLines = [
+      '"Payday! Feeling heavy!"',
+      '"Iced coffee keeps me productive!"',
+      '"Oink! Almost at Lv.3 Wealthy Pig!"'
+    ];
+    const monkeyLines = [
+      '"Love these headphones & boba!"',
+      '"One more boba for the straw!"',
+      '"Ooh, shiny tech upgrade!"'
+    ];
+    let pigIdx = 0;
+    let monkeyIdx = 0;
+
+    function cycleSpeech(pet) {
+      if (pet === 'pig') {
+        pigIdx = (pigIdx + 1) % pigLines.length;
+        document.getElementById('pig-speech').textContent = pigLines[pigIdx];
+      } else {
+        monkeyIdx = (monkeyIdx + 1) % monkeyLines.length;
+        document.getElementById('monkey-speech').textContent = monkeyLines[monkeyIdx];
+      }
+    }
+
+    function switchHomeView(mode) {
+      const roomPanel = document.getElementById('panel-room-view');
+      const analyticsPanel = document.getElementById('panel-analytics-view');
+      const btnRoom = document.getElementById('btn-room-view');
+      const btnAnalytics = document.getElementById('btn-analytics-view');
+
+      if (mode === 'room') {
+        roomPanel.hidden = false;
+        analyticsPanel.hidden = true;
+        btnRoom.setAttribute('aria-selected', 'true');
+        btnAnalytics.setAttribute('aria-selected', 'false');
+        btnRoom.className = 'w-8 h-8 rounded-full bg-primary-container text-on-primary-container border-2 border-ink-outline inline-flex items-center justify-center transition-colors duration-state-change';
+        btnAnalytics.className = 'w-8 h-8 rounded-full text-on-surface-variant inline-flex items-center justify-center transition-colors duration-state-change';
+      } else {
+        roomPanel.hidden = true;
+        analyticsPanel.hidden = false;
+        btnRoom.setAttribute('aria-selected', 'false');
+        btnAnalytics.setAttribute('aria-selected', 'true');
+        btnAnalytics.className = 'w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container border-2 border-ink-outline inline-flex items-center justify-center transition-colors duration-state-change';
+        btnRoom.className = 'w-8 h-8 rounded-full text-on-surface-variant inline-flex items-center justify-center transition-colors duration-state-change';
+      }
+    }
+  </script>
+
+
+</body></html>

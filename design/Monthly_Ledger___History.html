@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Ledger &amp; History — PocketPets</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="62b2e0fd687858af===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FFFDF7',
+        'piggy-pink': '#FFB5C2',
+        'piggy-pink-soft': '#FFECEE',
+        'monkey-yellow': '#FFD166',
+        'monkey-yellow-soft': '#FFEFD3',
+        'mint-sage': '#A4D5AC',
+        'mint-sage-soft': '#CBFDD2',
+        'ink-outline': '#3A2D2F',
+        'primary': '#874D59',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFB5C2',
+        'on-primary-container': '#51212C',
+        'secondary': '#785A00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFD166',
+        'on-secondary-container': '#3F2E00',
+        'tertiary': '#3B6846',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#A4D5AC',
+        'on-tertiary-container': '#09381C',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'background': '#FFFDF7',
+        'on-background': '#1B1C19',
+        'surface': '#FFFDF7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FBF7EE',
+        'surface-container': '#F5EFE2',
+        'surface-container-high': '#EFE7D6',
+        'on-surface': '#1B1C19',
+        'surface-variant': '#F3DDE0',
+        'on-surface-variant': '#514345',
+        'outline': '#847375',
+        'outline-variant': '#D6C2C4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Cabin"', 'sans-serif'],
+        'label': ['"Cabin"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.9, 0.3, 1.1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Cabin:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-surface flex flex-col relative pb-24">
+
+    <!-- Contextual Top Bar -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../pet-room-home/PetRoomHome.html" aria-label="Back to Pet Room" class="w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border-2 border-ink-outline border-b-4 inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </a>
+
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Monthly Ledger</h1>
+
+      <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container border-2 border-ink-outline font-headline text-label-sm tabular-nums">
+        <span data-design-text-token="label-sm">+$1,840.50</span>
+      </span>
+    </header>
+
+    <!-- Month Selector Strip -->
+    <div class="px-page-margin pb-gutter-md flex items-center gap-gutter-sm overflow-x-auto">
+      <button type="button" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border-2 border-ink-outline font-headline text-label-sm text-on-surface-variant">Oct 2026</button>
+      <button type="button" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border-2 border-ink-outline font-headline text-label-sm text-on-surface-variant">Nov 2026</button>
+      <button type="button" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-primary-container border-2 border-ink-outline font-headline text-label-sm text-on-primary-container">Dec 2026</button>
+    </div>
+
+    <!-- Filter Pills (All / Feed Pig / Spoil Monkey) -->
+    <div class="px-page-margin pb-gutter-md">
+      <div role="tablist" aria-label="Ledger Filter" class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-full bg-surface-container border-2 border-ink-outline">
+        <button id="filter-all" type="button" role="tab" aria-selected="true" onclick="filterLedger(&#39;all&#39;)" class="py-gutter-xs px-gutter-sm rounded-full bg-surface-container-lowest text-on-surface border-2 border-ink-outline font-headline text-label-sm">
+          <span data-design-text-token="label-sm">All (7)</span>
+        </button>
+        <button id="filter-pig" type="button" role="tab" aria-selected="false" onclick="filterLedger(&#39;income&#39;)" class="py-gutter-xs px-gutter-sm rounded-full text-on-surface-variant font-headline text-label-sm">
+          <span data-design-text-token="label-sm">Feed Pig</span>
+        </button>
+        <button id="filter-monkey" type="button" role="tab" aria-selected="false" onclick="filterLedger(&#39;expense&#39;)" class="py-gutter-xs px-gutter-sm rounded-full text-on-surface-variant font-headline text-label-sm">
+          <span data-design-text-token="label-sm">Spoil Monkey</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Grouped Daily Ledger -->
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-md">
+      <!-- Today Group -->
+      <section class="rounded-xl bg-surface-container-lowest border-2 border-ink-outline border-b-4 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Today · Dec 15</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">+$3,448.50</span>
+        </div>
+
+        <ul class="flex flex-col gap-gutter-md">
+          <li data-tx-type="income" class="tx-row flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-DEFAULT bg-piggy-pink-soft border-2 border-ink-outline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-on-primary-container">work</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Salary Deposit</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">9:00 AM · Office Pig</p>
+              </div>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums shrink-0">+$3,200.00</span>
+          </li>
+
+          <li data-tx-type="expense" class="tx-row flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-DEFAULT bg-monkey-yellow-soft border-2 border-ink-outline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-on-secondary-container">local_cafe</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Taro Boba &amp; Croissant</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">2:15 PM · Foodie Monkey</p>
+              </div>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-secondary tabular-nums shrink-0">-$12.50</span>
+          </li>
+
+          <li data-tx-type="expense" class="tx-row flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-DEFAULT bg-monkey-yellow-soft border-2 border-ink-outline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-on-secondary-container">headphones</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Wireless Headphones</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">4:40 PM · Cyber Monkey</p>
+              </div>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-secondary tabular-nums shrink-0">-$189.00</span>
+          </li>
+
+          <li data-tx-type="income" class="tx-row flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-DEFAULT bg-piggy-pink-soft border-2 border-ink-outline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-on-primary-container">palette</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Freelance Icon Pack</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">6:10 PM · Artist Pig</p>
+              </div>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums shrink-0">+$450.00</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Earlier This Month Group -->
+      <section class="rounded-xl bg-surface-container-lowest border-2 border-ink-outline border-b-4 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dec 12</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary tabular-nums">-$218.00</span>
+        </div>
+
+        <ul class="flex flex-col gap-gutter-md">
+          <li data-tx-type="expense" class="tx-row flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-DEFAULT bg-monkey-yellow-soft border-2 border-ink-outline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-on-secondary-container">menu_book</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Design Systems Book</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">11:30 AM · Bookworm</p>
+              </div>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-secondary tabular-nums shrink-0">-$38.00</span>
+          </li>
+
+          <li data-tx-type="expense" class="tx-row flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-DEFAULT bg-monkey-yellow-soft border-2 border-ink-outline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-on-secondary-container">shopping_bag</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Cozy Knit Hoodie</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">3:45 PM · Fashionista</p>
+              </div>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-secondary tabular-nums shrink-0">-$180.00</span>
+          </li>
+
+          <li data-tx-type="income" class="tx-row flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-DEFAULT bg-piggy-pink-soft border-2 border-ink-outline flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-on-primary-container">account_balance</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Savings Interest</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">8:00 AM · Banker Pig</p>
+              </div>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums shrink-0">+$150.00</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Prominent Central "+" Floating Action Button -->
+    <div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-20">
+      <a href="../quick-add-transaction/QuickAddTransaction.html" aria-label="Log a transaction" class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container border-2 border-ink-outline border-b-4 inline-flex items-center justify-center transition-transform duration-state-change hover:-translate-y-0.5 active:translate-y-0.5 active:border-b-2">
+        <span class="material-symbols-outlined text-[32px]">add</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    function filterLedger(type) {
+      const rows = document.querySelectorAll('.tx-row');
+      rows.forEach(row => {
+        if (type === 'all' || row.getAttribute('data-tx-type') === type) {
+          row.hidden = false;
+        } else {
+          row.hidden = true;
+        }
+      });
+
+      const fAll = document.getElementById('filter-all');
+      const fPig = document.getElementById('filter-pig');
+      const fMonkey = document.getElementById('filter-monkey');
+      const inactive = 'py-gutter-xs px-gutter-sm rounded-full text-on-surface-variant font-headline text-label-sm';
+
+      fAll.className = type === 'all'
+        ? 'py-gutter-xs px-gutter-sm rounded-full bg-surface-container-lowest text-on-surface border-2 border-ink-outline font-headline text-label-sm'
+        : inactive;
+      fPig.className = type === 'income'
+        ? 'py-gutter-xs px-gutter-sm rounded-full bg-primary-container text-on-primary-container border-2 border-ink-outline font-headline text-label-sm'
+        : inactive;
+      fMonkey.className = type === 'expense'
+        ? 'py-gutter-xs px-gutter-sm rounded-full bg-secondary-container text-on-secondary-container border-2 border-ink-outline font-headline text-label-sm'
+        : inactive;
+    }
+  </script>
+
+
+</body></html>
