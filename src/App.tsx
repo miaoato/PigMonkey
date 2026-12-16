@@ -3,6 +3,7 @@ import { AnalyticsView } from './components/AnalyticsView';
 import { MonthlyLedgerView } from './components/MonthlyLedgerView';
 import { PetRoomView } from './components/PetRoomView';
 import { PetWardrobeView } from './components/PetWardrobeView';
+import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
 import { QuickAddSheet } from './components/QuickAddSheet';
 import { TopBar } from './components/TopBar';
 import {
@@ -180,32 +181,35 @@ export default function App() {
           />
         )}
 
-        {/* Mobile Cloud Sync Footer Action (keeps mobile header uncluttered) */}
-        <div className="sm:hidden px-page-margin pt-gutter-lg flex justify-center">
+        {/* Mobile PWA Install + Cloud Sync Footer Actions */}
+        <div className="sm:hidden px-page-margin pt-gutter-lg flex flex-wrap items-center justify-center gap-gutter-sm">
+          <PWAInstallButton />
           {user ? (
             <button
               type="button"
               onClick={signOutUser}
-              className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border-2 border-ink-outline font-headline text-label-sm text-tertiary"
+              className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest border-2 border-ink-outline border-b-4 font-headline text-label-sm text-tertiary active:translate-y-0.5 active:border-b-2"
             >
               <span className="material-symbols-outlined text-[16px]">
                 {syncing ? 'sync' : 'cloud_done'}
               </span>
-              <span>Cloud Synced ({user.displayName || 'Account'})</span>
+              <span>Synced ({user.displayName || 'Account'})</span>
             </button>
           ) : (
             <button
               type="button"
               onClick={signInWithGoogle}
-              className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border-2 border-ink-outline font-headline text-label-sm text-on-surface-variant"
+              className="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full bg-surface-container-lowest border-2 border-ink-outline border-b-4 font-headline text-label-sm text-on-surface-variant active:translate-y-0.5 active:border-b-2"
             >
               <span className="material-symbols-outlined text-[16px]">
                 cloud_upload
               </span>
-              <span>Sign in with Google to Sync</span>
+              <span>Google Sync</span>
             </button>
           )}
         </div>
+
+        <OfflineIndicator />
 
         {/* Prominent Central "+" Floating Action Button */}
         {screen !== 'wardrobe' && (

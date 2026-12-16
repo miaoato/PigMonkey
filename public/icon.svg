@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#FFFDF7" />
+  <rect x="24" y="24" width="464" height="464" rx="96" fill="#FFECEE" stroke="#3A2D2F" stroke-width="18" />
+  <!-- Piggy Ears -->
+  <path d="M138 182 L108 106 L192 146 Z" fill="#FFB5C2" stroke="#3A2D2F" stroke-width="16" stroke-linejoin="round" />
+  <path d="M374 182 L404 106 L320 146 Z" fill="#FFB5C2" stroke="#3A2D2F" stroke-width="16" stroke-linejoin="round" />
+  <!-- Coin slot highlight -->
+  <rect x="220" y="138" width="72" height="16" rx="8" fill="#3A2D2F" />
+  <!-- Gold Coin dropping in -->
+  <circle cx="256" cy="108" r="32" fill="#FFD166" stroke="#3A2D2F" stroke-width="14" />
+  <!-- Piggy Head -->
+  <circle cx="256" cy="276" r="132" fill="#FFB5C2" stroke="#3A2D2F" stroke-width="18" />
+  <!-- Cheeks -->
+  <ellipse cx="170" cy="298" rx="24" ry="15" fill="#FF8FA3" opacity="0.75" />
+  <ellipse cx="342" cy="298" rx="24" ry="15" fill="#FF8FA3" opacity="0.75" />
+  <!-- Eyes -->
+  <circle cx="204" cy="252" r="14" fill="#3A2D2F" />
+  <circle cx="199" cy="246" r="5" fill="#FFFFFF" />
+  <circle cx="308" cy="252" r="14" fill="#3A2D2F" />
+  <circle cx="303" cy="246" r="5" fill="#FFFFFF" />
+  <!-- Snout -->
+  <ellipse cx="256" cy="306" rx="54" ry="38" fill="#FF8FA3" stroke="#3A2D2F" stroke-width="14" />
+  <circle cx="236" cy="306" r="9" fill="#3A2D2F" />
+  <circle cx="276" cy="306" r="9" fill="#3A2D2F" />
+</svg>

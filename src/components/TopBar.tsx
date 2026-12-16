@@ -5,6 +5,7 @@ import {
   MONTHS,
   formatSignedNet,
 } from '../data/pocketPetsData';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface TopBarProps {
   screen: AppScreen;
@@ -197,32 +198,35 @@ export const TopBar: React.FC<TopBarProps> = ({
           </button>
         </div>
 
-        {/* Compact Cloud Sync Control (Desktop & Tablet) */}
-        {user ? (
-          <button
-            type="button"
-            onClick={onSignOut}
-            title={`Signed in as ${user.displayName || 'User'} — click to sign out`}
-            aria-label="Cloud synced — sign out"
-            className="hidden sm:inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest border-2 border-ink-outline font-headline text-label-sm text-tertiary cursor-pointer hover:bg-surface-container"
-          >
-            <span className="material-symbols-outlined text-[16px]">
-              {syncing ? 'sync' : 'cloud_done'}
-            </span>
-            <span className="whitespace-nowrap">Synced</span>
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={onSignIn}
-            title="Sign in with Google to sync PocketPets to Cloud Firestore"
-            aria-label="Sign in to sync"
-            className="hidden sm:inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest border-2 border-ink-outline font-headline text-label-sm text-on-surface-variant cursor-pointer hover:bg-surface-container"
-          >
-            <span className="material-symbols-outlined text-[16px]">cloud_upload</span>
-            <span className="whitespace-nowrap">Sync</span>
-          </button>
-        )}
+        {/* Compact Cloud Sync + PWA Install (Desktop & Tablet) */}
+        <div className="hidden sm:inline-flex items-center gap-gutter-xs">
+          <PWAInstallButton compact />
+          {user ? (
+            <button
+              type="button"
+              onClick={onSignOut}
+              title={`Signed in as ${user.displayName || 'User'} — click to sign out`}
+              aria-label="Cloud synced — sign out"
+              className="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest border-2 border-ink-outline font-headline text-label-sm text-tertiary cursor-pointer hover:bg-surface-container"
+            >
+              <span className="material-symbols-outlined text-[16px]">
+                {syncing ? 'sync' : 'cloud_done'}
+              </span>
+              <span className="whitespace-nowrap">Synced</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onSignIn}
+              title="Sign in with Google to sync PocketPets to Cloud Firestore"
+              aria-label="Sign in to sync"
+              className="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest border-2 border-ink-outline font-headline text-label-sm text-on-surface-variant cursor-pointer hover:bg-surface-container"
+            >
+              <span className="material-symbols-outlined text-[16px]">cloud_upload</span>
+              <span className="whitespace-nowrap">Sync</span>
+            </button>
+          )}
+        </div>
       </div>
     </header>
   );
